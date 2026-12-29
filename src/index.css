@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-handwriting: "Caveat", cursive;
+  --font-typewriter: "Special Elite", "Courier New", monospace;
+  --color-paper: #efe4d2;
+  --color-paper-dark: #dfd0b8;
+  --color-kraft: #cdb291;
+  --color-ink: #3f2b20;
+  --color-ink-soft: #644b3b;
+  --color-rose-dusty: #b97779;
+  --color-sage: #7e9271;
+  --color-gold-warm: #b88c4f;
+  --color-terracotta: #a9634b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #efe4d2;
+    color: #3f2b20;
+  }
+
+  body {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+    background-color: #efe4d2;
+  }
+}
+
+/* Aged tea-stained vintage paper texture with soft sepia vignette */
+.paper-texture {
+  background-color: #efe4d2;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse at 12% 28%, rgba(168, 126, 82, 0.14) 0%, transparent 45%),
+    radial-gradient(ellipse at 88% 72%, rgba(145, 102, 64, 0.16) 0%, transparent 48%),
+    radial-gradient(rgba(102, 71, 44, 0.11) 0.85px, transparent 0),
+    radial-gradient(rgba(155, 115, 76, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(247, 239, 224, 0.85) 0%, rgba(228, 211, 185, 0.75) 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px, 39px 39px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 11px 17px, 0 0;
+}
+
+/* Deeper vintage kraft paper with fiber lines and aged edge shadow */
+.kraft-texture {
+  background-color: #d4bc9c;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 248, 232, 0.28), transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(92, 58, 32, 0.22), transparent 55%),
+    repeating-linear-gradient(
+      38deg,
+      rgba(92, 62, 38, 0.045) 0px,
+      rgba(92, 62, 38, 0.045) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -52deg,
+      rgba(255, 247, 232, 0.05) 0px,
+      rgba(255, 247, 232, 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+/* Aged vintage notebook lined paper with tea-stained margin */
+.lined-paper {
+  background-color: #f6ecda;
+  background-image:
+    linear-gradient(90deg, transparent 28px, rgba(185, 119, 121, 0.26) 29px, transparent 30px),
+    linear-gradient(to bottom, transparent 31px, rgba(140, 112, 84, 0.24) 32px),
+    radial-gradient(circle at 88% 12%, rgba(164, 122, 78, 0.14), transparent 36%);
+  background-size: 100% 100%, 100% 32px, 100% 100%;
+}
+
+/* Aged parchment card with darkened tea edges */
+.aged-parchment {
+  background: radial-gradient(circle at 50% 45%, #faf2e2 0%, #f1e3ca 68%, #e2cca8 100%);
+  box-shadow:
+    inset 0 0 28px rgba(124, 86, 52, 0.22),
+    0 3px 6px rgba(63, 43, 32, 0.16),
+    0 14px 28px -8px rgba(63, 43, 32, 0.28);
+}
+
+/* Paper craft cutout shadow */
+.paper-cutout {
+  box-shadow:
+    0 2px 5px rgba(63, 43, 32, 0.16),
+    0 12px 26px -6px rgba(63, 43, 32, 0.26);
+}
+
+.paper-sticker {
+  filter: drop-shadow(0 4px 5px rgba(63, 43, 32, 0.26));
+}
+
+/* Vintage deckled / stitched inner frame */
+.vintage-stitched {
+  outline: 1.5px dashed rgba(110, 79, 54, 0.45);
+  outline-offset: -8px;
+}
+
+/* Global subtle analog film grain overlay */
+.vintage-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Washi tape strips */
+.washi-tape {
+  position: relative;
+  opacity: 0.9;
+  box-shadow: 0 2px 4px rgba(63, 43, 32, 0.2);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
+
+.washi-rose {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(193, 128, 129, 0.78),
+    rgba(193, 128, 129, 0.78) 8px,
+    rgba(232, 192, 189, 0.78) 8px,
+    rgba(232, 192, 189, 0.78) 16px
+  );
+}
+
+.washi-sage {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(130, 152, 118, 0.78),
+    rgba(130, 152, 118, 0.78) 7px,
+    rgba(196, 211, 185, 0.78) 7px,
+    rgba(196, 211, 185, 0.78) 14px
+  );
+}
+
+.washi-gold {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(186, 142, 82, 0.72),
+    rgba(186, 142, 82, 0.72) 10px,
+    rgba(236, 215, 178, 0.78) 10px,
+    rgba(236, 215, 178, 0.78) 20px
+  );
+}
+
+.washi-kraft {
+  background: repeating-linear-gradient(
+    -30deg,
+    rgba(188, 156, 118, 0.8),
+    rgba(188, 156, 118, 0.8) 6px,
+    rgba(218, 194, 162, 0.8) 6px,
+    rgba(218, 194, 162, 0.8) 12px
+  );
+}
+
+/* Brown jute twine string texture */
+.twine-horizontal {
+  background: repeating-linear-gradient(
+    -55deg,
+    #7b5434 0px,
+    #7b5434 3px,
+    #a87c52 3px,
+    #a87c52 6px,
+    #5f3e24 6px,
+    #5f3e24 8px
+  );
+  box-shadow: 0 2px 3px rgba(45, 28, 15, 0.38);
+}
+
+.twine-vertical {
+  background: repeating-linear-gradient(
+    35deg,
+    #7b5434 0px,
+    #7b5434 3px,
+    #a87c52 3px,
+    #a87c52 6px,
+    #5f3e24 6px,
+    #5f3e24 8px
+  );
+  box-shadow: 2px 0 3px rgba(45, 28, 15, 0.35);
+}
+
+/* 3D flip & gatefold utilities */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Torn paper edges */
+.torn-top {
+  clip-path: polygon(
+    0% 18px, 3% 8px, 7% 16px, 11% 5px, 16% 15px, 21% 7px, 26% 17px,
+    31% 6px, 37% 14px, 42% 5px, 48% 16px, 54% 8px, 59% 15px, 65% 4px,
+    71% 16px, 77% 7px, 82% 15px, 88% 6px, 94% 14px, 100% 8px,
+    100% 100%, 0% 100%
+  );
+}
+
+.torn-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    100% calc(100% - 12px), 95% calc(100% - 4px), 89% calc(100% - 16px),
+    83% calc(100% - 6px), 77% calc(100% - 15px), 71% calc(100% - 5px),
+    65% calc(100% - 17px), 58% calc(100% - 7px), 52% calc(100% - 14px),
+    46% calc(100% - 5px), 40% calc(100% - 16px), 34% calc(100% - 8px),
+    28% calc(100% - 15px), 22% calc(100% - 5px), 16% calc(100% - 16px),
+    10% calc(100% - 7px), 5% calc(100% - 14px), 0% calc(100% - 6px)
+  );
+}
+
+/* Antique postage perforation border */
+.postage-edge {
+  background-image: radial-gradient(circle at 0 50%, transparent 4px, #faf2e2 4.5px);
+}
+
+/* Vinyl spin animation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: slow-spin 10s linear infinite;
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.95, 1.06) rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-flicker {
+  animation: candle-flicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e6d7c1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ad8f6f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8c6d51;
+}

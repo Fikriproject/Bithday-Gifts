@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eddac3"/>
+      <stop offset="100%" stop-color="#d4b391"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4a3528" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="520" fill="url(#sky)"/>
+  <g opacity="0.14">
+    <circle cx="95" cy="85" r="65" fill="#fffaf0"/>
+    <circle cx="555" cy="435" r="90" fill="#4a3528"/>
+  </g>
+  
+      <path d="M70 110 Q320 175 570 110" fill="none" stroke="#4a3528" stroke-width="3"/>
+      <circle cx="150" cy="132" r="10" fill="#ffe599" filter="url(#paperShadow)"/>
+      <circle cx="260" cy="148" r="10" fill="#ffe599" filter="url(#paperShadow)"/>
+      <circle cx="380" cy="148" r="10" fill="#ffe599" filter="url(#paperShadow)"/>
+      <circle cx="490" cy="132" r="10" fill="#ffe599" filter="url(#paperShadow)"/>
+      <rect x="0" y="340" width="640" height="180" fill="#b48a68"/>
+      <g transform="translate(320,285)" filter="url(#paperShadow)">
+        <path d="M-50,-32 L50,-32 L38,48 L-38,48 Z" fill="#faf2e2"/>
+        <path d="M48,-16 C72,-16 72,22 44,22" fill="none" stroke="#faf2e2" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-32" rx="50" ry="12" fill="#8b5a3c"/>
+      </g>
+  <rect x="18" y="18" width="604" height="484" rx="8" fill="none" stroke="#fffaf0" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(320, 456)" text-anchor="middle">
+    <rect x="-190" y="-26" width="380" height="44" rx="22" fill="#faf4e8" fill-opacity="0.92" filter="url(#paperShadow)"/>
+    <text y="-4" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#4a3528">#6 Nongkrong & Cerita di WMK</text>
+    <text y="12" font-family="Courier New, monospace" font-size="11" fill="#7c604c">Tempat hangat dengan ribuan obrolan seru</text>
+  </g>
+</svg>

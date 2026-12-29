@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d9e5e2"/>
+      <stop offset="100%" stop-color="#c9d7bd"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4a3528" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="520" fill="url(#sky)"/>
+  <g opacity="0.14">
+    <circle cx="95" cy="85" r="65" fill="#fffaf0"/>
+    <circle cx="555" cy="435" r="90" fill="#4a3528"/>
+  </g>
+  
+      <circle cx="485" cy="125" r="46" fill="#fff4d2" filter="url(#paperShadow)"/>
+      <polygon points="80,380 260,155 440,380" fill="#6f8772" filter="url(#paperShadow)"/>
+      <polygon points="260,380 445,180 610,380" fill="#849d80" filter="url(#paperShadow)"/>
+      <path d="M210,218 L260,155 L310,218 Q285,208 260,222 Q235,208 210,218 Z" fill="#faf4e8" opacity="0.85"/>
+      <path d="M0 365 Q200 325 400 365 T640 350 L640 520 L0 520 Z" fill="#5e765a"/>
+  <rect x="18" y="18" width="604" height="484" rx="8" fill="none" stroke="#fffaf0" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(320, 456)" text-anchor="middle">
+    <rect x="-190" y="-26" width="380" height="44" rx="22" fill="#faf4e8" fill-opacity="0.92" filter="url(#paperShadow)"/>
+    <text y="-4" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#4a3528">#5 Jalan-Jalan ke Kuningan</text>
+    <text y="12" font-family="Courier New, monospace" font-size="11" fill="#7c604c">Udara sejuk pegunungan & pemandangan indah</text>
+  </g>
+</svg>

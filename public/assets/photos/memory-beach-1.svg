@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7d8b5"/>
+      <stop offset="100%" stop-color="#c7dce0"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4a3528" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="520" fill="url(#sky)"/>
+  <g opacity="0.14">
+    <circle cx="90" cy="80" r="65" fill="#fffaf0"/>
+    <circle cx="560" cy="440" r="95" fill="#4a3528"/>
+  </g>
+  
+      <circle cx="470" cy="135" r="52" fill="#fff4d2" filter="url(#paperShadow)"/>
+      <path d="M0 285 Q120 265 240 285 T480 285 T640 280 L640 520 L0 520 Z" fill="#6d98a6"/>
+      <path d="M0 325 Q140 305 280 325 T560 325 T640 320 L640 520 L0 520 Z" fill="#88b2be"/>
+      <path d="M0 365 Q200 345 420 375 T640 360 L640 520 L0 520 Z" fill="#ead5b5"/>
+  <rect x="18" y="18" width="604" height="484" rx="8" fill="none" stroke="#fffaf0" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(320, 456)" text-anchor="middle">
+    <rect x="-180" y="-26" width="360" height="44" rx="22" fill="#faf4e8" fill-opacity="0.92" filter="url(#paperShadow)"/>
+    <text y="-4" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#4a3528">Pantai & Angin Laut</text>
+    <text y="12" font-family="Courier New, monospace" font-size="11" fill="#7c604c">Suara ombak dan langit biru</text>
+  </g>
+</svg>
