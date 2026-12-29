@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Flame, Mic, MicOff, RotateCcw, Sparkles, Heart, MailOpen, Wind, Gift } from 'lucide-react';
+import { Flame, Mic, MicOff, RotateCcw, Sparkles, Heart, MailOpen, Wind, Gift, Star } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { audioManager } from '../utils/audioManager';
 import {
@@ -12,6 +12,7 @@ import {
   VintageFlourish,
 } from './VintageOrnaments';
 import GiftScratchModal from './GiftScratchModal';
+import SecretWishModal from './SecretWishModal';
 
 const CANDLE_DEFS = [
   { x: 118, topY: 90, h: 46, color: '#7e9271', resistance: 0.9 },
@@ -28,8 +29,14 @@ export default function BirthdayFinale() {
   const [micStrength, setMicStrength] = useState(0);
   const [showGiftAlert, setShowGiftAlert] = useState(false);
   const [giftUnlocked, setGiftUnlocked] = useState(false);
+  const [blowCount, setBlowCount] = useState(0);
+  const [showSecretModal, setShowSecretModal] = useState(false);
+  const [secretUnlocked, setSecretUnlocked] = useState(false);
 
   const giftTimerRef = useRef(null);
+  const secretTimerRef = useRef(null);
+  const giftAutoShownRef = useRef(false);
+  const secretAutoShownRef = useRef(false);
 
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -50,6 +57,7 @@ export default function BirthdayFinale() {
     gust: { active: false, elapsed: 0, duration: 1.55 },
     match: { active: false, elapsed: 0, x: 360, y: 60, litSteps: [false, false, false] },
     celebrated: false,
+    blowCount: 0,
   });
 
   const stopMic = () => {
@@ -71,26 +79,52 @@ export default function BirthdayFinale() {
     return () => {
       stopMic();
       if (giftTimerRef.current) clearTimeout(giftTimerRef.current);
+      if (secretTimerRef.current) clearTimeout(secretTimerRef.current);
     };
   }, []);
 
-  // Setelah lilin padam + jeda 2.6 detik -> muncul Sweet Alert Box Hadiah berisi Kartu Gosok Clue Kado Fisik!
+  // Tiup ke-1: jeda 2.6 detik -> muncul otomatis Kartu Gosok Clue Kado Fisik.
+  // Tiup ke-2: tidak membuka pop-up otomatis (hanya petunjuk lucu di kartu kue).
+  // Tiup ke-3: muncul otomatis Secret Ending Modal + konfeti ekstra!
+  // Tiup ke-4 dst: tidak ada pop-up otomatis, tapi keduanya tetap bisa dibuka ulang lewat tombol.
   useEffect(() => {
-    if (candleStatus === 'out') {
-      const delay = siteConfig.finale.giftSurprise?.delayMs ?? 2600;
-      giftTimerRef.current = setTimeout(() => {
-        setGiftUnlocked(true);
-        setShowGiftAlert(true);
-        audioManager.playStamp();
-      }, delay);
-    } else if (giftTimerRef.current) {
-      clearTimeout(giftTimerRef.current);
-      giftTimerRef.current = null;
-    }
-    return () => {
-      if (giftTimerRef.current) clearTimeout(giftTimerRef.current);
+    const clearTimers = () => {
+      if (giftTimerRef.current) {
+        clearTimeout(giftTimerRef.current);
+        giftTimerRef.current = null;
+      }
+      if (secretTimerRef.current) {
+        clearTimeout(secretTimerRef.current);
+        secretTimerRef.current = null;
+      }
     };
-  }, [candleStatus]);
+
+    if (candleStatus === 'out') {
+      const requiredBlows = siteConfig.finale.secretBlowEnding?.requiredBlows ?? 3;
+      if (blowCount === 1 && !giftAutoShownRef.current) {
+        const delay = siteConfig.finale.giftSurprise?.delayMs ?? 2600;
+        giftTimerRef.current = setTimeout(() => {
+          giftAutoShownRef.current = true;
+          setGiftUnlocked(true);
+          setShowGiftAlert(true);
+          audioManager.playStamp();
+        }, delay);
+      } else if (blowCount === requiredBlows && !secretAutoShownRef.current) {
+        const delay = siteConfig.finale.secretBlowEnding?.delayMs ?? 1200;
+        secretTimerRef.current = setTimeout(() => {
+          secretAutoShownRef.current = true;
+          setSecretUnlocked(true);
+          setShowSecretModal(true);
+          audioManager.playStamp();
+          launchConfetti();
+        }, delay);
+      }
+    } else {
+      clearTimers();
+    }
+
+    return clearTimers;
+  }, [candleStatus, blowCount]);
 
   const launchConfetti = () => {
     audioManager.playCelebration();
@@ -137,6 +171,10 @@ export default function BirthdayFinale() {
 
     stopMic();
     audioManager.playMatchStrike();
+    if (sim.blowCount >= 1 && !giftAutoShownRef.current) {
+      giftAutoShownRef.current = true;
+      setGiftUnlocked(true);
+    }
     sim.celebrated = false;
     sim.gust.active = false;
     sim.match = {
@@ -352,8 +390,10 @@ export default function BirthdayFinale() {
       // Cek apakah semua lilin baru saja padam sempurna!
       if (!anyLit && !sim.match.active && !sim.celebrated) {
         sim.celebrated = true;
+        sim.blowCount += 1;
         sim.gust.active = false;
         stopMic();
+        setBlowCount(sim.blowCount);
         setCandleStatus('out');
         launchConfetti();
       }
@@ -622,6 +662,8 @@ export default function BirthdayFinale() {
   const isOut = candleStatus === 'out';
   const isRelighting = candleStatus === 'relighting';
   const isBlowing = candleStatus === 'blowing';
+  const secretCfg = siteConfig.finale.secretBlowEnding;
+  const requiredBlows = secretCfg?.requiredBlows ?? 3;
 
   return (
     <section
@@ -811,21 +853,43 @@ export default function BirthdayFinale() {
               className="mt-3 space-y-4"
             >
               <span
-                className="inline-block rounded-full border border-dashed border-[#b97779] bg-[#f8e7e4] px-4 py-1 text-[11px] font-bold tracking-[0.2em] text-[#945052]"
+                className={`inline-block rounded-full border border-dashed px-4 py-1 text-[11px] font-bold tracking-[0.2em] ${
+                  blowCount >= requiredBlows
+                    ? 'border-[#b88c4f] bg-[#f8edd4] text-[#8a642c]'
+                    : 'border-[#b97779] bg-[#f8e7e4] text-[#945052]'
+                }`}
                 style={{ fontFamily: 'var(--font-typewriter)' }}
               >
-                ✦ MAKE A WISH GRANTED ✦
+                {blowCount >= requiredBlows
+                  ? secretCfg?.thirdBlowBadge || '★ SECRET ENDING TERBUKA • 3× WISH ★'
+                  : blowCount === 2
+                  ? secretCfg?.secondBlowBadge || '✦ MAKE A WISH ×2 ✦'
+                  : '✦ MAKE A WISH GRANTED ✦'}
               </span>
-              <p
-                className="text-3xl font-semibold text-[#b97779] sm:text-4xl"
-                style={{ fontFamily: 'var(--font-handwriting)' }}
-              >
-                {siteConfig.finale.afterBlowMessage}
-              </p>
+              {blowCount === 2 ? (
+                <p
+                  className="mx-auto max-w-md text-2xl font-semibold leading-snug text-[#b97779] sm:text-3xl"
+                  style={{ fontFamily: 'var(--font-handwriting)' }}
+                >
+                  {secretCfg?.secondBlowMessage}
+                </p>
+              ) : (
+                <p
+                  className="text-3xl font-semibold text-[#b97779] sm:text-4xl"
+                  style={{ fontFamily: 'var(--font-handwriting)' }}
+                >
+                  {siteConfig.finale.afterBlowMessage}
+                </p>
+              )}
               <p className="inline-flex items-center gap-1.5 text-sm text-[#7c614e]">
                 <Heart className="h-4 w-4 fill-[#b97779] text-[#b97779]" />
                 Selamat Ulang Tahun ke-{siteConfig.birthdayAge}, {siteConfig.recipientName}!
               </p>
+              {blowCount > requiredBlows && (
+                <p className="text-xs italic text-[#7c5d46]">
+                  Sudah {blowCount}× tiup lilin hari ini — semua doamu resmi tercatat! ♥
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 {giftUnlocked && (
@@ -836,6 +900,19 @@ export default function BirthdayFinale() {
                   >
                     <Gift className="h-3.5 w-3.5" />
                     Buka Lagi Clue Hadiah Fisik
+                  </button>
+                )}
+                {secretUnlocked && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audioManager.playPaperRustle();
+                      setShowSecretModal(true);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#b88c4f] px-5 py-2 text-xs font-semibold text-[#faf2e2] shadow transition hover:scale-105 hover:bg-[#9f773f]"
+                  >
+                    <Star className="h-3.5 w-3.5 fill-current" />
+                    Buka Lagi Secret Ending (3× Tiup)
                   </button>
                 )}
                 <button
@@ -861,6 +938,11 @@ export default function BirthdayFinale() {
       <GiftScratchModal
         isOpen={showGiftAlert}
         onClose={() => setShowGiftAlert(false)}
+      />
+      {/* Secret Ending Modal setelah 3x tiup lilin */}
+      <SecretWishModal
+        isOpen={showSecretModal}
+        onClose={() => setShowSecretModal(false)}
       />
     </section>
   );

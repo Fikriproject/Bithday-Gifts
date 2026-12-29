@@ -161,6 +161,7 @@ export default function WaterfallPhotoStack() {
               const stackOffsetY = Math.min(20, Math.max(0, (idx - currentCardIndex) * 4));
               const stackScale = 1 - Math.max(0, idx - currentCardIndex) * 0.02;
               const zIndex = flipAmount > 0.52 ? idx + 1 : cards.length + 10 - idx;
+              const cardSrc = encodeURI(card.src);
 
               return (
                 <div
@@ -192,10 +193,17 @@ export default function WaterfallPhotoStack() {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#eadbc6]">
                     <PhotoCorners color="#4a3528" />
                     <img
-                      src={card.src}
+                      src={cardSrc}
+                      alt=""
+                      aria-hidden="true"
+                      draggable={false}
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-35 blur-md sepia-[0.25]"
+                    />
+                    <img
+                      src={cardSrc}
                       alt={card.title}
                       draggable={false}
-                      className="h-full w-full select-none object-cover sepia-[0.14]"
+                      className="relative z-10 h-full w-full select-none object-contain sepia-[0.1]"
                     />
                   </div>
 

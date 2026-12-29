@@ -63,6 +63,7 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
   if (!memory) return null;
 
   const currentPhoto = memory.photos[photoIdx] || memory.photos[0];
+  const currentPhotoSrc = encodeURI(currentPhoto.src);
   const goPrev = () => {
     audioManager.playPaperRustle();
     setPhotoIdx((i) => (i - 1 + memory.photos.length) % memory.photos.length);
@@ -145,18 +146,24 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
                 onTouchEnd={handleTouchEnd}
                 className="paper-cutout relative rounded-[2px] border border-[#d6c0a2] bg-[#fffdf8] p-3 pb-4"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#eadbc6]">
+                <div className="relative h-[300px] w-full overflow-hidden rounded-[2px] bg-[#eadbc6] sm:h-[360px]">
                   <PhotoCorners color="#3f2b20" />
+                  <img
+                    src={currentPhotoSrc}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
+                  />
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentPhoto.src}
-                      src={currentPhoto.src}
+                      src={currentPhotoSrc}
                       alt={currentPhoto.caption}
                       initial={{ opacity: 0, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.28 }}
-                      className="h-full w-full object-cover sepia-[0.14]"
+                      className="relative z-10 h-full w-full object-contain sepia-[0.08]"
                     />
                   </AnimatePresence>
 
@@ -201,7 +208,7 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
 
                 {/* Indikator titik foto */}
                 {memory.photos.length > 1 && (
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
                     {memory.photos.map((p, i) => (
                       <button
                         key={p.src}

@@ -25,6 +25,7 @@ export default function TwineTiedCard() {
   const dragStartRef = useRef({ x: 0, y: 0, startPull: 0 });
   const movedRef = useRef(false);
   const data = siteConfig.twineCard;
+  const insidePhotoSrc = encodeURI(data.insidePhoto);
 
   const pullRatio = Math.max(0, Math.min(1, pullPx / PULL_THRESHOLD));
   const isOpen = stage === 'open';
@@ -185,9 +186,15 @@ export default function TwineTiedCard() {
                 <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#e7d6be]">
                   <PhotoCorners color="#4a3528" />
                   <img
-                    src={data.insidePhoto}
+                    src={insidePhotoSrc}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
+                  />
+                  <img
+                    src={insidePhotoSrc}
                     alt={data.insidePhotoCaption}
-                    className="h-full w-full object-cover sepia-[0.18] contrast-[0.98]"
+                    className="relative z-10 h-full w-full object-contain sepia-[0.12] contrast-[0.98]"
                   />
                 </div>
                 <p

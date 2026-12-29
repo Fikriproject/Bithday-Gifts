@@ -24,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function FlippablePolaroid({ item, index }) {
   const [flipped, setFlipped] = useState(false);
+  const photoSrc = encodeURI(item.src);
 
   const tapeClass =
     item.tape === 'sage'
@@ -65,9 +66,15 @@ function FlippablePolaroid({ item, index }) {
           <div className="relative h-60 w-full overflow-hidden rounded-[2px] bg-[#eadcc9]">
             <PhotoCorners color="#3f2b20" />
             <img
-              src={item.src}
+              src={photoSrc}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
+            />
+            <img
+              src={photoSrc}
               alt={item.caption}
-              className="h-full w-full object-cover sepia-[0.18] contrast-[0.98]"
+              className="relative z-10 h-full w-full object-contain sepia-[0.12] contrast-[0.98]"
               loading="lazy"
             />
             <span

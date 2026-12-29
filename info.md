@@ -20,7 +20,7 @@
   - **Howler.js + Web Audio API** (pemutar MP3/WAV dengan *audio ducking* otomatis + fallback kotak musik vintage & efek suara bawaan)
   - **canvas-confetti** & **lucide-react**
 - **Target Perangkat**: Responsif **HP (Android & iPhone Safari)** dan **Laptop/PC**.
-- **Status Build Terakhir**: `npm run build` sukses bersih (0 error). Semua fitur sudah aktif memakai **foto & audio placeholder**; tinggal mengganti dengan foto, teks personal, lagu/voice note, dan *clue* kado fisik asli lalu deploy ke Vercel/Netlify.
+- **Status Build Terakhir**: `npm run build` sukses bersih (0 error). **Seluruh 88 foto asli** sudah terintegrasi ke mini-game (68 foto) & seluruh section lain (20 foto), plus fitur **Secret Ending 3× Tiup Lilin** sudah aktif. Tinggal mengganti teks personal/caption/clue kado fisik asli, menambahkan file audio/voice note asli, (opsional) kompres foto sebelum publish, lalu deploy ke Vercel/Netlify.
 
 ---
 
@@ -97,12 +97,31 @@
   6. **#6 WMK** (`wmk`) — tengah bawah `(565, 625)`
   7. **#7 UMC** (`umc`) — kanan bawah `(935, 630)` *(lokasi penutup misi `7/7`)*
 
+### Tahap 9 — Secret Ending 3× Tiup Lilin & Integrasi 88 Foto Asli
+- **Secret Ending 3× Tiup Lilin (`SecretWishModal.jsx` + `BirthdayFinale.jsx`)**:
+  - **Tiup ke-1**: Setelah jeda `2.6` detik (`delayMs: 2600`), otomatis membuka **Kartu Gosok Clue Kado Fisik** (`GiftScratchModal`).
+  - **Tiup ke-2**: **Tidak** membuka pop-up kartu gosok otomatis; hanya menampilkan badge `✦ MAKE A WISH ×2 ✦` dan pesan petunjuk lucu untuk mencoba tiup sekali lagi.
+  - **Tiup ke-3**: **Tidak** membuka pop-up kartu gosok otomatis; setelah jeda `1.2` detik, memutar konfeti ekstra dan membuka **Secret Ending Modal** (`SecretWishModal`) berisi **galeri carousel Polaroid 10 foto** (*swipeable*, tombol panah, keyboard `ArrowLeft`/`ArrowRight`/`Escape`), pesan spesial, dan kupon vintage *"3 Permintaan Bebas Dariku"*.
+  - **Tiup ke-4 dst.**: Tidak ada pop-up otomatis; baik **Clue Hadiah Fisik** maupun **Secret Ending (3× Tiup)** tetap bisa dibuka ulang lewat tombol di bawah kue.
+  - Seluruh teks, daftar foto, dan kupon *Secret Ending* dapat diedit di `siteConfig.finale.secretBlowEnding`.
+- **Integrasi 88 Foto Asli di 11 Folder (`public/assets/photos/`, total ~66.7 MB)**:
+  - **Mini-Game (`src/data/memories.js` — 68 foto)**:
+    - `Bima/` (10 foto), `Gacoan/` (4 foto), `Bioskop/` (4 foto), `Foto Booth/` (13 foto), `Kuningan/` (21 foto), `WMK UGM/` (13 foto), `UMC/` (3 foto).
+  - **Section Non-Mini-Game (`src/data/siteConfig.js` — 20 foto)**:
+    - `Flip Card/` (3 foto, urutan `4.jpeg` → `5.jpeg` → `6.jpeg`) → `scrapbook.polaroids`
+    - `Catatan terikat tali/` (1 foto) → `twineCard.insidePhoto`
+    - `Tarik Foto/` (6 foto, urutan `1.jpeg` → `6.jpeg`) → `waterfallPhotos.cards`
+    - `Tiup lilin 3x easter egg/` (10 foto) → `finale.secretBlowEnding.photos`
+- **Peningkatan Tampilan Foto Responsif**:
+  - `MemoryModal.jsx`, `ScrapbookParallax.jsx`, `TwineTiedCard.jsx`, `WaterfallPhotoStack.jsx`, dan `SecretWishModal.jsx` diperbarui memakai `encodeURI()` (aman untuk nama folder/file berspasi) serta frame `object-contain` dengan latar belakang blur sepia lembut agar foto *portrait* maupun *landscape* tampil utuh tanpa terpotong.
+  - Titik indikator carousel di `MemoryModal.jsx` dan `SecretWishModal.jsx` memakai `flex-wrap` agar rapi di layar HP untuk 10–21 foto.
+
 ---
 
 ## 3. Struktur File Proyek Saat Ini
 
 ```text
-c:\Users\ACER\Downloads\New folder\
+Bithday-Gifts/
 ├── index.html                           # Font Google vintage & viewport-fit=cover
 ├── package.json                         # Dependensi (React, Vite, Tailwind v4, GSAP, Framer Motion, Howler, confetti)
 ├── vite.config.js                       # Plugin React + Tailwind v4
@@ -111,7 +130,18 @@ c:\Users\ACER\Downloads\New folder\
 ├── public/
 │   └── assets/
 │       ├── audio/                       # <-- TARUH FILE MP3/WAV (BGM & sound 7 lokasi) DI SINI
-│       └── photos/                      # <-- TARUH FOTO ASLI (.jpg/.png/.webp) DI SINI (saat ini berisi SVG placeholder)
+│       └── photos/                      # 88 foto asli sudah terhubung (+ SVG placeholder lama)
+│           ├── Bima/                    # 10 foto (#1 Bima)
+│           ├── Gacoan/                  # 4 foto (#2 Gacoan)
+│           ├── Bioskop/                 # 4 foto (#3 Bioskop)
+│           ├── Foto Booth/              # 13 foto (#4 Fotobooth)
+│           ├── Kuningan/                # 21 foto (#5 Kuningan)
+│           ├── WMK UGM/                 # 13 foto (#6 WMK)
+│           ├── UMC/                     # 3 foto (#7 UMC)
+│           ├── Flip Card/               # 3 foto (4.jpeg - 6.jpeg)
+│           ├── Catatan terikat tali/    # 1 foto (TwineTiedCard)
+│           ├── Tarik Foto/              # 6 foto (1.jpeg - 6.jpeg, WaterfallPhotoStack)
+│           └── Tiup lilin 3x easter egg/ # 10 foto (galeri SecretWishModal)
 └── src/
     ├── main.jsx                         # Entry point React
     ├── index.css                        # Tema vintage: perkamen tua, kraft, grain, washi tape, twine, 3D flip, torn edges
@@ -129,22 +159,24 @@ c:\Users\ACER\Downloads\New folder\
         ├── TwineTiedCard.jsx            # Kartu lipat 2 pintu terikat tali cokelat (tarik untuk urai + animasi ikat kembali bertahap)
         ├── WaterfallPhotoStack.jsx      # Tumpukan 6 foto pull-tab akordeon (seret pita ke bawah untuk membuka bergantian)
         ├── MemoryGameCanvas.jsx         # Engine mini-game Canvas 2D: 7 bangunan khas, peta acak, Joystick 360°, Fullscreen iOS-safe, NPC, Misi & Reward 7/7
-        ├── MemoryModal.jsx              # Pop-up album foto Polaroid (swipeable di HP) + cerita + pemutar sound kenangan
+        ├── MemoryModal.jsx              # Pop-up album foto Polaroid (swipeable di HP, object-contain + blur sepia) + cerita + pemutar sound kenangan
         ├── StarryNightCutscene.jsx      # Cutscene 4 fase malam berbintang (kamu datang -> pegangan tangan -> merangkul -> bintang jatuh)
-        ├── BirthdayFinale.jsx           # Surat ulang tahun lipat + kanvas kue & fisika api lilin (klik/mic) + animasi korek api + trigger jeda box hadiah
-        └── GiftScratchModal.jsx         # Sweet Alert kotak hadiah vintage + kartu gosok (Canvas Scratch Card) clue kado fisik
+        ├── BirthdayFinale.jsx           # Surat ulang tahun lipat + kanvas kue & fisika api lilin (klik/mic) + animasi korek api + trigger kartu gosok (#1) & secret ending (#3)
+        ├── GiftScratchModal.jsx         # Sweet Alert kotak hadiah vintage + kartu gosok (Canvas Scratch Card) clue kado fisik
+        └── SecretWishModal.jsx          # Pop-up Secret Ending 3× tiup lilin: galeri carousel Polaroid 10 foto + pesan spesial + kupon 3 permintaan
 ```
 
 ---
 
 ## 4. Checklist yang Belum Diisi (Tinggal Masukkan Konten Aslimu)
 
-- [ ] **Edit identitas & teks personal** di `src/data/siteConfig.js`:
+- [x] **Masukkan foto-foto asli** ke `public/assets/photos/` dan hubungkan seluruh 88 path di `src/data/siteConfig.js` (20 foto) dan `src/data/memories.js` (68 foto). *(Opsional: sesuaikan caption tiap foto & kompres ukuran file `.jpeg` ke `.webp`/`.jpg` ringan sebelum deploy ke Vercel/Netlify agar loading di HP makin cepat.)*
+- [ ] **Edit identitas, caption, & teks personal** di `src/data/siteConfig.js`:
   - `recipientName` (nama pacar), `senderName` (namamu), `birthdayDate`, `birthdayAge`.
   - `characterColors` (warna baju/rambut pacarmu) & `partnerColors` (warna jaket/rambut kamu + `hasGlasses: true/false` di cutscene malam berbintang).
   - `twineCard`, `waterfallPhotos.cards`, `scrapbook.polaroids`, `finale.letterParagraphs`.
   - `finale.giftSurprise.clueText` → **ganti dengan petunjuk lokasi kado fisik aslimu!**
-- [ ] **Masukkan foto-foto asli** ke `public/assets/photos/` (disarankan format `.webp` atau `.jpg` terkompresi agar cepat di HP) lalu hubungkan path-nya di `src/data/siteConfig.js` dan `src/data/memories.js`.
+  - `finale.secretBlowEnding` → sesuaikan pesan, caption 10 foto rahasia, dan isi kupon *"3 Permintaan Bebas Dariku"*.
 - [ ] **Masukkan audio asli** ke `public/assets/audio/`:
   - 1 BGM utama (hubungkan di `siteConfig.js` → `bgm.src: "/assets/audio/bgm.mp3"`).
   - 7 sound/lagu/voice note untuk **Bima, Gacoan, Bioskop, Fotobooth, Kuningan, WMK, UMC** (hubungkan di `memories.js` → `audio.src`).
@@ -156,7 +188,11 @@ c:\Users\ACER\Downloads\New folder\
 ## 5. Cara Menjalankan di Device Baru
 
 1. Pastikan **Node.js (v18+ / v22)** sudah terinstal.
-2. Salin seluruh folder proyek ini ke device baru (folder `node_modules/` dan `dist/` tidak wajib ikut disalin karena bisa diinstal ulang).
+2. Clone repository dari GitHub (atau `git pull` jika folder sudah ada di device baru):
+   ```bash
+   git clone https://github.com/Fikriproject/Bithday-Gifts.git
+   cd Bithday-Gifts
+   ```
 3. Buka terminal di dalam folder proyek lalu jalankan:
    ```bash
    npm install

@@ -40,7 +40,7 @@ export const siteConfig = {
     polaroids: [
       {
         id: "p1",
-        src: "/assets/photos/scrapbook-1.svg",
+        src: "/assets/photos/Flip Card/4.jpeg",
         date: "Momen Pertama",
         caption: "Awal cerita yang tak pernah kuduga seindah ini",
         backNote: "Di hari ini aku langsung tahu, kamu orang yang spesial. Terima kasih sudah mau melangkah bareng aku.",
@@ -49,7 +49,7 @@ export const siteConfig = {
       },
       {
         id: "p2",
-        src: "/assets/photos/scrapbook-2.svg",
+        src: "/assets/photos/Flip Card/5.jpeg",
         date: "Tawa Favoritku",
         caption: "Senyummu selalu jadi obat paling ampuh",
         backNote: "Setiap kali lihat foto ini, rasanya semua capek langsung hilang. Jangan pernah berhenti tersenyum ya.",
@@ -58,7 +58,7 @@ export const siteConfig = {
       },
       {
         id: "p3",
-        src: "/assets/photos/scrapbook-3.svg",
+        src: "/assets/photos/Flip Card/6.jpeg",
         date: "Langkah Bersama",
         caption: "Dari hal sederhana sampai petualangan jauh",
         backNote: "Mau ke mana pun tujuannya, selama bareng kamu semuanya selalu terasa seperti pulang.",
@@ -93,7 +93,7 @@ export const siteConfig = {
     coverHint: "Klik simpul tali cokelat untuk melepas ikatan & membuka kartu",
     insideDate: "Arsip Hati • No. 01",
     insideTitle: "Alasan Kenapa Kamu Begitu Berarti",
-    insidePhoto: "/assets/photos/scrapbook-2.svg",
+    insidePhoto: "/assets/photos/Catatan terikat tali/WhatsApp Image 2026-12-29 at 16.44.37.jpeg",
     insidePhotoCaption: "Potret kesayanganku",
     insideMessage:
       "Di antara ribuan hari yang pernah kulewati, hari-hari bersamamu adalah halaman yang paling ingin kuulang. Terima kasih sudah menjadi rumah paling tenang, teman tertawa paling seru, dan alasan senyumku setiap pagi.",
@@ -110,42 +110,42 @@ export const siteConfig = {
     cards: [
       {
         id: "wf-1",
-        src: "/assets/photos/memory-cafe-1.svg",
+        src: "/assets/photos/Tarik Foto/1.jpeg",
         date: "01 • KAFE",
         title: "Kopi Hangat Sore Itu",
         note: "Awal dari obrolan panjang yang bikin kita lupa waktu.",
       },
       {
         id: "wf-2",
-        src: "/assets/photos/memory-park-1.svg",
+        src: "/assets/photos/Tarik Foto/2.jpeg",
         date: "02 • SENJA",
         title: "Jalan Santai di Taman",
         note: "Langkah pelan di bawah langit jingga bersama tawa kecilmu.",
       },
       {
         id: "wf-3",
-        src: "/assets/photos/memory-cinema-1.svg",
+        src: "/assets/photos/Tarik Foto/3.jpeg",
         date: "03 • BIOSKOP",
         title: "Dua Tiket Malam Minggu",
         note: "Rebutan popcorn dan bahas film sampai jalan pulang.",
       },
       {
         id: "wf-4",
-        src: "/assets/photos/memory-beach-1.svg",
+        src: "/assets/photos/Tarik Foto/4.jpeg",
         date: "04 • PANTAI",
         title: "Angin Laut & Ombak",
         note: "Menyimpan suara ombak dan senyummu di hari yang cerah.",
       },
       {
         id: "wf-5",
-        src: "/assets/photos/memory-home-1.svg",
+        src: "/assets/photos/Tarik Foto/5.jpeg",
         date: "05 • NYAMAN",
         title: "Sudut Hangat Kita",
         note: "Tidak perlu ke mana-mana, cukup ada kamu semuanya sudah lengkap.",
       },
       {
         id: "wf-6",
-        src: "/assets/photos/memory-birthday-1.svg",
+        src: "/assets/photos/Tarik Foto/6.jpeg",
         date: "06 • HARI INI",
         title: "Selamat Ulang Tahun, Sayang!",
         note: "Foto rahasia di dasar tumpukan: semoga kita selalu bersama ya ♥",
@@ -222,6 +222,68 @@ export const siteConfig = {
       clueText:
         "Coba cek di tempat favoritmu menyimpan barang (atau di balik bantal / dalam tasmu sekarang) — ada bingkisan kecil berpita cokelat menunggumu! ♥",
       clueFooter: "Selamat mencari kadonya, sayang!",
+    },
+    // Secret Ending saat menyalakan & meniup lilin sampai 3 kali!
+    secretBlowEnding: {
+      requiredBlows: 3,
+      delayMs: 1200,
+      secondBlowBadge: "✦ MAKE A WISH ×2 ✦",
+      secondBlowMessage:
+        "Eh, ditiup lagi? Nambah satu harapan lagi ya! (Psst... coba nyalain lalu tiup sekali lagi deh, siapa tahu ada sesuatu yang muncul!)",
+      thirdBlowBadge: "★ SECRET ENDING TERBUKA • 3× WISH ★",
+      badge: "SECRET ENDING • 3× MAKE A WISH",
+      title: "Ketahuan! 3 Kali Tiup Lilin",
+      subtitle: "Kamu berhasil menemukan kejutan rahasia yang tersembunyi di kue ulang tahun ini!",
+      message:
+        "Waduh, sampai 3 kali nyalain terus tiup lilin? Rakus amat ulang tahunnya — tapi nggak apa-apa banget! Semoga bukan cuma 3, tapi semua doa kecil sampai harapan terbesarmu tahun ini dikabulkan satu per satu. Terima kasih sudah penasaran sampai nemuin rahasia kecil ini ya, sayang!",
+      photoCaption: "Bonus foto rahasia spesial buat kamu yang kepo ♥",
+      photos: [
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.04.jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#1) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.10 (3).jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#2) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.10.jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#3) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.11 (1).jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#4) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.13 (1).jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#5) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.15 (2).jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#6) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 13.53.20 (3).jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#7) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 16.42.25.jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#8) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 16.44.38.jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#9) ♥",
+        },
+        {
+          src: "/assets/photos/Tiup lilin 3x easter egg/WhatsApp Image 2026-12-29 at 16.44.39.jpeg",
+          caption: "Bonus foto rahasia spesial buat kamu (#10) ♥",
+        },
+      ],
+      couponBadge: "KUPON RAHASIA • SPECIAL EDITION",
+      couponTitle: "3 Permintaan Bebas Dariku",
+      couponDetail:
+        "Berlaku kapan saja: boleh minta 3 hal apa pun ke aku tanpa penolakan (makan favorit, jalan-jalan dadakan, atau peluk kapan pun kamu mau)!",
+      buttonText: "Simpan Rahasia Ini ♥",
     },
   },
 };
