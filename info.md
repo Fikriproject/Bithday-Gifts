@@ -20,7 +20,7 @@
   - **Howler.js + Web Audio API** (pemutar MP3/WAV dengan *audio ducking* otomatis + fallback kotak musik vintage & efek suara bawaan)
   - **canvas-confetti** & **lucide-react**
 - **Target Perangkat**: Responsif **HP (Android & iPhone Safari)** dan **Laptop/PC**.
-- **Status Build Terakhir**: `npm run build` sukses bersih (0 error). **Seluruh 88 foto asli** sudah terintegrasi ke mini-game (68 foto) & seluruh section lain (20 foto), plus fitur **Secret Ending 3× Tiup Lilin** sudah aktif. Tinggal mengganti teks personal/caption/clue kado fisik asli, menambahkan file audio/voice note asli, (opsional) kompres foto sebelum publish, lalu deploy ke Vercel/Netlify.
+- **Status Build Terakhir**: `npm run build` sukses bersih (0 error). **88 foto asli** sudah dikompres ringan (`66,67 MB → 10,84 MB`), **8 file audio reff MP3** (`5,98 MB`) sudah terhubung, fitur **Secret Ending 3× Tiup Lilin** aktif, **optimasi performa Android** diterapkan, dan situs sudah live lewat **Nginx + Cloudflare Tunnel** di `https://birthday.poslaksana.my.id`.
 
 ---
 
@@ -116,6 +116,21 @@
   - `MemoryModal.jsx`, `ScrapbookParallax.jsx`, `TwineTiedCard.jsx`, `WaterfallPhotoStack.jsx`, dan `SecretWishModal.jsx` diperbarui memakai `encodeURI()` (aman untuk nama folder/file berspasi) serta frame `object-contain` dengan latar belakang blur sepia lembut agar foto *portrait* maupun *landscape* tampil utuh tanpa terpotong.
   - Titik indikator carousel di `MemoryModal.jsx` dan `SecretWishModal.jsx` memakai `flex-wrap` agar rapi di layar HP untuk 10–21 foto.
 
+### Tahap 10 — Integrasi 8 Audio Reff, Perbaikan Kartu Gosok, Deploy Server, & Optimasi Performa Android
+- **8 Audio MP3 (`public/assets/audio/`, total `5,98 MB`)**:
+  - `bgm.mp3` (piano looping) + 7 potongan reff dengan *fade-in/fade-out* halus 128 kbps untuk `#1 Bima` (`bima.mp3`), `#2 Gacoan` (`gacoan.mp3`), `#3 Bioskop` (`bioskop.mp3`), `#4 Fotobooth` (`fotobooth.mp3`), `#5 Kuningan` (`kuningan.mp3`), `#6 WMK` (`wmk.mp3`), dan `#7 UMC` (`umc.mp3`).
+  - `audioManager.js` diperbarui dengan `encodeURI()`.
+- **Perbaikan Kartu Gosok (`GiftScratchModal.jsx`)**:
+  - Tinggi kartu gosok menjadi dinamis (`min-h-[210px] w-full max-w-[380px]`) dan kanvas foil emas mengukur dimensi aktual kartu lewat `cardRef` agar teks clue panjang tidak terpotong.
+- **Deploy Server (`fikri@omega`)**:
+  - Folder sendiri di `/var/www/birthday`, disajikan Nginx `127.0.0.1:8089` → Cloudflare Tunnel `https://birthday.poslaksana.my.id`.
+- **Optimasi Performa Android (mengatasi lag di Realme 8 5G / GPU Mali-G57)**:
+  - Seluruh 88 foto di-resize (`max 1280px`) & dikompres `ffmpeg` (`-q:v 4`): **`66,67 MB → 10,84 MB`** (hemat **83,7%**, VRAM ~10× lebih ringan).
+  - Menambahkan helper `src/utils/assetUrl.js` (`photoUrl()` dengan cache-busting `?v=2` agar Nginx `immutable` 30 hari langsung memuat versi ringan).
+  - Menghapus duplikasi `<img blur-md>` di seluruh 5 komponen foto + menambah `decoding="async"` / `loading="lazy"`.
+  - Membatasi filter SVG fullscreen `.vintage-grain::after` khusus desktop (`min-width: 769px` & `pointer: fine`) serta mematikan `drop-shadow` SVG `.paper-sticker` dan `backdrop-blur` di elemen mengambang/modal pada mobile.
+  - Menambahkan `IntersectionObserver` pada `MemoryGameCanvas.jsx` & `BirthdayFinale.jsx` agar loop 60fps berhenti saat kanvas di luar layar, menurunkan batas `dpr` mobile (`1.35`–`1.5`), dan menonaktifkan `ctx.shadowBlur` per frame di mobile.
+
 ---
 
 ## 3. Struktur File Proyek Saat Ini
@@ -129,7 +144,7 @@ Bithday-Gifts/
 ├── info.md                              # Dokumen riwayat & handoff ini
 ├── public/
 │   └── assets/
-│       ├── audio/                       # <-- TARUH FILE MP3/WAV (BGM & sound 7 lokasi) DI SINI
+│       ├── audio/                       # 8 file MP3 aktif (bgm.mp3 + 7 potongan reff lokasi, ~5.98 MB)
 │       └── photos/                      # 88 foto asli sudah terhubung (+ SVG placeholder lama)
 │           ├── Bima/                    # 10 foto (#1 Bima)
 │           ├── Gacoan/                  # 4 foto (#2 Gacoan)
@@ -150,6 +165,7 @@ Bithday-Gifts/
     │   ├── siteConfig.js                # ★ EDIT DI SINI: nama, tanggal, BGM, Polaroid, Kartu Tali, Album Tarik, warna karakter kamu, misi, surat akhir, & clue kado fisik
     │   └── memories.js                  # ★ EDIT DI SINI: 7 lokasi (#1 Bima - #7 UMC), cerita, NPC, foto, & audio tiap tempat
     ├── utils/
+    │   ├── assetUrl.js                  # Helper encodeURI + cache-busting (?v=2) untuk foto terkompresi
     │   └── audioManager.js              # Engine Howler.js + audio ducking + fallback musik kotak musik & SFX (kertas, tali, angin, korek, NPC, langkah)
     └── components/
         ├── EnvelopeIntro.jsx            # Amplop pembuka bersegel lilin + trigger BGM
@@ -170,18 +186,16 @@ Bithday-Gifts/
 
 ## 4. Checklist yang Belum Diisi (Tinggal Masukkan Konten Aslimu)
 
-- [x] **Masukkan foto-foto asli** ke `public/assets/photos/` dan hubungkan seluruh 88 path di `src/data/siteConfig.js` (20 foto) dan `src/data/memories.js` (68 foto). *(Opsional: sesuaikan caption tiap foto & kompres ukuran file `.jpeg` ke `.webp`/`.jpg` ringan sebelum deploy ke Vercel/Netlify agar loading di HP makin cepat.)*
+- [x] **Masukkan foto-foto asli** ke `public/assets/photos/`, kompres ringan (`66,67 MB → 10,84 MB`), dan hubungkan seluruh 88 path di `src/data/siteConfig.js` (20 foto) dan `src/data/memories.js` (68 foto).
 - [ ] **Edit identitas, caption, & teks personal** di `src/data/siteConfig.js`:
   - `recipientName` (nama pacar), `senderName` (namamu), `birthdayDate`, `birthdayAge`.
   - `characterColors` (warna baju/rambut pacarmu) & `partnerColors` (warna jaket/rambut kamu + `hasGlasses: true/false` di cutscene malam berbintang).
   - `twineCard`, `waterfallPhotos.cards`, `scrapbook.polaroids`, `finale.letterParagraphs`.
   - `finale.giftSurprise.clueText` → **ganti dengan petunjuk lokasi kado fisik aslimu!**
   - `finale.secretBlowEnding` → sesuaikan pesan, caption 10 foto rahasia, dan isi kupon *"3 Permintaan Bebas Dariku"*.
-- [ ] **Masukkan audio asli** ke `public/assets/audio/`:
-  - 1 BGM utama (hubungkan di `siteConfig.js` → `bgm.src: "/assets/audio/bgm.mp3"`).
-  - 7 sound/lagu/voice note untuk **Bima, Gacoan, Bioskop, Fotobooth, Kuningan, WMK, UMC** (hubungkan di `memories.js` → `audio.src`).
+- [x] **Masukkan audio asli** ke `public/assets/audio/` (`bgm.mp3` + 7 potongan reff lokasi: `bima.mp3`, `gacoan.mp3`, `bioskop.mp3`, `fotobooth.mp3`, `kuningan.mp3`, `wmk.mp3`, `umc.mp3`).
 - [ ] *(Opsional)* Jika ingin menyesuaikan ornamen dengan 8 gambar referensi yang dulu sempat terunggah sebagai shortcut `.lnk`, cukup unggah file gambar `.jpg`/`.png` aslinya di device baru.
-- [ ] **Deploy ke Vercel / Netlify** agar mendapat link HTTPS permanen untuk dikirim lewat WhatsApp (sekaligus mengaktifkan izin **Tiup Lilin Pakai Mikrofon** di browser HP).
+- [x] **Deploy HTTPS** ke server sendiri (`fikri@omega`, `/var/www/birthday`, Nginx `127.0.0.1:8089` + Cloudflare Tunnel `https://birthday.poslaksana.my.id`).
 
 ---
 

@@ -25,7 +25,7 @@ export default function VinylAudioPlayer({ activeTrackLabel }) {
       type="button"
       onClick={handleToggle}
       title={isPlaying ? 'Bisukan musik' : 'Putar musik'}
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-[#b79875] bg-[#faf2e2]/95 py-1.5 pl-1.5 pr-3 text-left shadow-[0_8px_22px_rgba(63,43,32,0.22)] backdrop-blur-sm transition hover:scale-[1.03] active:scale-95 sm:bottom-6 sm:right-6 sm:gap-2.5 sm:pl-2 sm:pr-3.5"
+      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-[#b79875] bg-[#faf2e2]/97 py-1.5 pl-1.5 pr-3 text-left shadow-[0_8px_22px_rgba(63,43,32,0.22)] transition hover:scale-[1.03] active:scale-95 sm:bottom-6 sm:right-6 sm:gap-2.5 sm:pl-2 sm:pr-3.5"
     >
       {/* Mini piringan hitam vintage */}
       <div

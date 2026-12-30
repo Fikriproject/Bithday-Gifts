@@ -57,7 +57,10 @@ export default function StarryNightCutscene({ onClose, onGoToFinale }) {
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isCompact =
+        window.innerWidth <= 768 ||
+        Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+      const dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.35 : 2);
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       canvas.width = w * dpr;
@@ -499,7 +502,7 @@ export default function StarryNightCutscene({ onClose, onGoToFinale }) {
         {/* Badge fase di kiri atas & tombol tutup di kanan atas */}
         <div className="absolute inset-x-4 top-[max(0.85rem,env(safe-area-inset-top))] z-20 flex items-center justify-between gap-2">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#f2d39c]/35 bg-[#1a1d36]/80 px-3.5 py-1 text-[11px] tracking-wider text-[#f5e7c9] backdrop-blur-xs"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#f2d39c]/35 bg-[#1a1d36]/88 px-3.5 py-1 text-[11px] tracking-wider text-[#f5e7c9]"
             style={{ fontFamily: 'var(--font-typewriter)' }}
           >
             <Sparkles className="h-3.5 w-3.5 text-[#f2d39c]" />
@@ -510,7 +513,7 @@ export default function StarryNightCutscene({ onClose, onGoToFinale }) {
             type="button"
             onClick={onClose}
             aria-label="Kembali ke peta"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f5e7c9]/30 bg-[#1a1d36]/80 text-[#f5e7c9] backdrop-blur-xs transition hover:bg-[#2c3157]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f5e7c9]/30 bg-[#1a1d36]/88 text-[#f5e7c9] transition hover:bg-[#2c3157]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -522,7 +525,7 @@ export default function StarryNightCutscene({ onClose, onGoToFinale }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
-            className="absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl rounded-2xl border border-[#f2d39c]/35 bg-[#171b33]/82 p-4 text-center text-[#faf2e2] shadow-2xl backdrop-blur-md sm:p-5"
+            className="absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl rounded-2xl border border-[#f2d39c]/35 bg-[#171b33]/90 p-4 text-center text-[#faf2e2] shadow-2xl sm:p-5"
           >
             <p
               className="text-xl leading-snug text-[#fff3d6] sm:text-2xl"

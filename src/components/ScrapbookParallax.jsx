@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, RotateCw, Sparkles, Compass } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { audioManager } from '../utils/audioManager';
+import { photoUrl } from '../utils/assetUrl';
 import TwineTiedCard from './TwineTiedCard';
 import WaterfallPhotoStack from './WaterfallPhotoStack';
 import {
@@ -24,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function FlippablePolaroid({ item, index }) {
   const [flipped, setFlipped] = useState(false);
-  const photoSrc = encodeURI(item.src);
+  const photoSrc = photoUrl(item.src);
 
   const tapeClass =
     item.tape === 'sage'
@@ -63,19 +64,14 @@ function FlippablePolaroid({ item, index }) {
       >
         {/* Sisi Depan Polaroid dengan Sudut Bingkai Klasik */}
         <div className="backface-hidden paper-cutout absolute inset-0 flex flex-col rounded-[2px] border border-[#d6c0a2] bg-[#fffdf8] p-3.5 pb-5">
-          <div className="relative h-60 w-full overflow-hidden rounded-[2px] bg-[#eadcc9]">
+          <div className="relative h-60 w-full overflow-hidden rounded-[2px] bg-[radial-gradient(circle_at_center,#f6ecdb_0%,#e3d0b5_100%)]">
             <PhotoCorners color="#3f2b20" />
-            <img
-              src={photoSrc}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
-            />
             <img
               src={photoSrc}
               alt={item.caption}
               className="relative z-10 h-full w-full object-contain sepia-[0.12] contrast-[0.98]"
               loading="lazy"
+              decoding="async"
             />
             <span
               className="absolute bottom-2.5 right-2.5 z-20 rounded-xs bg-[#3f2b20]/75 px-2 py-0.5 text-[10px] tracking-wider text-[#faf2e2]"

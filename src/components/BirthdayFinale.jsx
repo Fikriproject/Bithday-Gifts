@@ -244,14 +244,18 @@ export default function BirthdayFinale() {
     const ctx = canvas.getContext('2d');
     const W = 340;
     const H = 265;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isCompact =
+      window.innerWidth <= 768 ||
+      Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+    const dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     canvas.style.width = `${W}px`;
     canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    let animId;
+    let animId = null;
+    let isVisible = true;
     let lastTime = performance.now();
 
     const spawnSparks = (x, y, count = 10) => {
@@ -498,9 +502,11 @@ export default function BirthdayFinale() {
 
       // Gambar Kue Paper-Craft Vintage
       ctx.save();
-      ctx.shadowColor = 'rgba(63, 43, 32, 0.2)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 5;
+      if (!isCompact) {
+        ctx.shadowColor = 'rgba(63, 43, 32, 0.2)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+      }
 
       // Piring kue
       ctx.fillStyle = '#cfb696';
@@ -652,11 +658,41 @@ export default function BirthdayFinale() {
         drawRealisticFlame(mx - 2, my - 3, 0.72, -0.15, now, 9.7);
       }
 
-      animId = requestAnimationFrame(tick);
+      if (isVisible) {
+        animId = requestAnimationFrame(tick);
+      } else {
+        animId = null;
+      }
     };
 
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
+    const startLoop = () => {
+      if (animId === null && isVisible) {
+        lastTime = performance.now();
+        animId = requestAnimationFrame(tick);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible === isVisible) return;
+        isVisible = nextVisible;
+        if (isVisible) {
+          startLoop();
+        } else if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(canvas);
+
+    startLoop();
+    return () => {
+      io.disconnect();
+      if (animId !== null) cancelAnimationFrame(animId);
+    };
   }, []);
 
   const isOut = candleStatus === 'out';

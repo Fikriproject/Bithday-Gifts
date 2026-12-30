@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ChevronsDown, RotateCcw, Sparkles, ArrowDown } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { audioManager } from '../utils/audioManager';
+import { photoUrl } from '../utils/assetUrl';
 import {
   LaceDoily,
   PressedRose,
@@ -161,7 +162,7 @@ export default function WaterfallPhotoStack() {
               const stackOffsetY = Math.min(20, Math.max(0, (idx - currentCardIndex) * 4));
               const stackScale = 1 - Math.max(0, idx - currentCardIndex) * 0.02;
               const zIndex = flipAmount > 0.52 ? idx + 1 : cards.length + 10 - idx;
-              const cardSrc = encodeURI(card.src);
+              const cardSrc = photoUrl(card.src);
 
               return (
                 <div
@@ -190,19 +191,14 @@ export default function WaterfallPhotoStack() {
                     </span>
                   </div>
 
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#eadbc6]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[radial-gradient(circle_at_center,#f6ecdb_0%,#e3d0b5_100%)]">
                     <PhotoCorners color="#4a3528" />
-                    <img
-                      src={cardSrc}
-                      alt=""
-                      aria-hidden="true"
-                      draggable={false}
-                      className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-35 blur-md sepia-[0.25]"
-                    />
                     <img
                       src={cardSrc}
                       alt={card.title}
                       draggable={false}
+                      loading={idx > 1 ? 'lazy' : 'eager'}
+                      decoding="async"
                       className="relative z-10 h-full w-full select-none object-contain sepia-[0.1]"
                     />
                   </div>

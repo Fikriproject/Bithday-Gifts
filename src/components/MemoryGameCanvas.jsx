@@ -63,7 +63,13 @@ const BUTTERFLIES = [
   { baseX: 880, baseY: 480, rx: 65, ry: 42, speed: 0.001, color: '#e5b869', phase: 1.2 },
 ];
 
+let enableCanvasShadowBlur = true;
+
 function drawPaperShadow(ctx, fn) {
+  if (!enableCanvasShadowBlur) {
+    fn();
+    return;
+  }
   ctx.save();
   ctx.shadowColor = 'rgba(63, 43, 32, 0.25)';
   ctx.shadowBlur = 11;
@@ -709,7 +715,7 @@ function AnalogJoystick({ onVectorChange }) {
       onPointerMove={handleMove}
       onPointerUp={handleUp}
       onPointerCancel={handleUp}
-      className="relative flex h-28 w-28 touch-none select-none items-center justify-center rounded-full border-2 border-[#a88864] bg-[#faf2e2]/85 shadow-[0_8px_22px_rgba(63,43,32,0.28)] backdrop-blur-xs"
+      className="relative flex h-28 w-28 touch-none select-none items-center justify-center rounded-full border-2 border-[#a88864] bg-[#faf2e2]/92 shadow-[0_8px_22px_rgba(63,43,32,0.28)]"
       aria-label="Joystick analog untuk berjalan"
     >
       {/* Tanda kompas kecil di dasar joystick */}
@@ -1064,13 +1070,20 @@ export default function MemoryGameCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animId;
+    let animId = null;
+    let isVisible = true;
     let lastTime = performance.now();
+
+    const isCompact = () =>
+      window.innerWidth <= 768 ||
+      Boolean(window.matchMedia?.('(pointer: coarse)').matches);
 
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const compact = isCompact();
+      enableCanvasShadowBlur = !compact;
+      const dpr = Math.min(window.devicePixelRatio || 1, compact ? 1.35 : 2);
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       canvas.width = w * dpr;
@@ -1532,12 +1545,40 @@ export default function MemoryGameCanvas({
         ctx.restore();
       }
 
-      animId = requestAnimationFrame(render);
+      if (isVisible) {
+        animId = requestAnimationFrame(render);
+      } else {
+        animId = null;
+      }
     };
 
-    animId = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (animId === null && isVisible) {
+        lastTime = performance.now();
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible === isVisible) return;
+        isVisible = nextVisible;
+        if (isVisible) {
+          startLoop();
+        } else if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(canvas);
+
+    startLoop();
     return () => {
-      cancelAnimationFrame(animId);
+      io.disconnect();
+      if (animId !== null) cancelAnimationFrame(animId);
       ro.disconnect();
     };
   }, []);
@@ -1908,7 +1949,7 @@ export default function MemoryGameCanvas({
                   initial={{ opacity: 0, scale: 0.94 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94, y: -12 }}
-                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#2c1d15]/45 p-4 backdrop-blur-[2px]"
+                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#2c1d15]/60 p-4"
                 >
                   <div className="aged-parchment vintage-stitched relative w-full max-w-md rounded-2xl border-2 border-[#b5946d] p-6 text-center shadow-2xl">
                     <div className="washi-tape washi-sage pointer-events-none absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1" />
@@ -1950,7 +1991,7 @@ export default function MemoryGameCanvas({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#181b30]/75 p-4 backdrop-blur-xs"
+                  className="absolute inset-0 z-30 flex items-center justify-center bg-[#181b30]/82 p-4"
                 >
                   <motion.div
                     initial={{ scale: 0.85, y: 20 }}

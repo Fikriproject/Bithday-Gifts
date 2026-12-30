@@ -12,6 +12,7 @@ import {
   Gift,
 } from 'lucide-react';
 import { audioManager } from '../utils/audioManager';
+import { photoUrl } from '../utils/assetUrl';
 import { PhotoCorners } from './VintageOrnaments';
 
 export default function MemoryModal({ memory, onClose, onGoToFinale }) {
@@ -63,7 +64,7 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
   if (!memory) return null;
 
   const currentPhoto = memory.photos[photoIdx] || memory.photos[0];
-  const currentPhotoSrc = encodeURI(currentPhoto.src);
+  const currentPhotoSrc = photoUrl(currentPhoto.src);
   const goPrev = () => {
     audioManager.playPaperRustle();
     setPhotoIdx((i) => (i - 1 + memory.photos.length) % memory.photos.length);
@@ -91,7 +92,7 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#2c1d15]/68 p-3.5 backdrop-blur-xs sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#2c1d15]/76 p-3.5 sm:p-6"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 24, rotate: -1 }}
@@ -146,19 +147,14 @@ export default function MemoryModal({ memory, onClose, onGoToFinale }) {
                 onTouchEnd={handleTouchEnd}
                 className="paper-cutout relative rounded-[2px] border border-[#d6c0a2] bg-[#fffdf8] p-3 pb-4"
               >
-                <div className="relative h-[300px] w-full overflow-hidden rounded-[2px] bg-[#eadbc6] sm:h-[360px]">
+                <div className="relative h-[300px] w-full overflow-hidden rounded-[2px] bg-[radial-gradient(circle_at_center,#f6ecdb_0%,#e3d0b5_100%)] sm:h-[360px]">
                   <PhotoCorners color="#3f2b20" />
-                  <img
-                    src={currentPhotoSrc}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
-                  />
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentPhoto.src}
                       src={currentPhotoSrc}
                       alt={currentPhoto.caption}
+                      decoding="async"
                       initial={{ opacity: 0, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}

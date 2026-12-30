@@ -91,7 +91,7 @@ export default function App() {
           aria-label="Navigasi halaman"
           className="fixed left-1/2 top-2.5 z-30 w-[96vw] max-w-fit -translate-x-1/2"
         >
-          <div className="flex items-center justify-center gap-0.5 rounded-full border border-[#b79875] bg-[#faf2e2]/95 px-1.5 py-1.5 shadow-[0_6px_22px_rgba(63,43,32,0.18)] backdrop-blur-sm sm:gap-1 sm:px-2">
+          <div className="flex items-center justify-center gap-0.5 rounded-full border border-[#b79875] bg-[#faf2e2]/97 px-1.5 py-1.5 shadow-[0_6px_22px_rgba(63,43,32,0.18)] sm:gap-1 sm:px-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;

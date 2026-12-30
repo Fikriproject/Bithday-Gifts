@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Sparkles, Star, Ticket, X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { audioManager } from '../utils/audioManager';
+import { photoUrl } from '../utils/assetUrl';
 import {
   AntiqueStamp,
   PhotoCorners,
@@ -61,7 +62,7 @@ export default function SecretWishModal({ isOpen, onClose }) {
 
   const safeIdx = photos.length > 0 ? photoIdx % photos.length : 0;
   const currentPhoto = photos[safeIdx];
-  const photoSrc = currentPhoto ? encodeURI(currentPhoto.src) : '';
+  const photoSrc = currentPhoto ? photoUrl(currentPhoto.src) : '';
 
   const goPrev = () => {
     if (photos.length <= 1) return;
@@ -94,7 +95,7 @@ export default function SecretWishModal({ isOpen, onClose }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-[115] flex items-center justify-center bg-[#281a12]/74 p-4 backdrop-blur-xs"
+        className="fixed inset-0 z-[115] flex items-center justify-center bg-[#281a12]/78 p-4"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.84, y: 26 }}
@@ -153,19 +154,14 @@ export default function SecretWishModal({ isOpen, onClose }) {
                   className="pointer-events-none absolute -right-4 -top-4 z-30 w-14 rotate-6"
                 />
 
-                <div className="relative h-56 w-full overflow-hidden rounded-[2px] bg-[#eadbc6] sm:h-64">
+                <div className="relative h-56 w-full overflow-hidden rounded-[2px] bg-[radial-gradient(circle_at_center,#f6ecdb_0%,#e3d0b5_100%)] sm:h-64">
                   <PhotoCorners />
-                  <img
-                    src={photoSrc}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
-                  />
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentPhoto.src}
                       src={photoSrc}
                       alt={currentPhoto.caption}
+                      decoding="async"
                       initial={{ opacity: 0, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}

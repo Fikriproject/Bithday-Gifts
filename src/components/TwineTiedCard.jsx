@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Sparkles, MoveRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { audioManager } from '../utils/audioManager';
+import { photoUrl } from '../utils/assetUrl';
 import {
   LaceDoily,
   PressedBotanical,
@@ -25,7 +26,7 @@ export default function TwineTiedCard() {
   const dragStartRef = useRef({ x: 0, y: 0, startPull: 0 });
   const movedRef = useRef(false);
   const data = siteConfig.twineCard;
-  const insidePhotoSrc = encodeURI(data.insidePhoto);
+  const insidePhotoSrc = photoUrl(data.insidePhoto);
 
   const pullRatio = Math.max(0, Math.min(1, pullPx / PULL_THRESHOLD));
   const isOpen = stage === 'open';
@@ -183,17 +184,13 @@ export default function TwineTiedCard() {
             <div className="relative mx-auto w-full max-w-[215px] sm:col-span-5">
               <BrassPaperclip className="absolute -top-5 left-5 z-30 h-12 w-7 -rotate-6" />
               <div className="paper-cutout relative -rotate-2 rounded-[2px] border border-[#d6c0a2] bg-[#fffdf8] p-2.5 pb-4">
-                <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#e7d6be]">
+                <div className="relative aspect-[4/4] w-full overflow-hidden bg-[radial-gradient(circle_at_center,#f6ecdb_0%,#e3d0b5_100%)]">
                   <PhotoCorners color="#4a3528" />
                   <img
                     src={insidePhotoSrc}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md sepia-[0.25]"
-                  />
-                  <img
-                    src={insidePhotoSrc}
                     alt={data.insidePhotoCaption}
+                    loading="lazy"
+                    decoding="async"
                     className="relative z-10 h-full w-full object-contain sepia-[0.12] contrast-[0.98]"
                   />
                 </div>
