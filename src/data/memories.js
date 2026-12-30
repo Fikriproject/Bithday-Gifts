@@ -31,9 +31,9 @@ export const memories = [
     story:
       "Kamu sadar gak siih ayang kalo bima tuh selalu punya ruang tersendiri di hati kita, kalo kita jalan jalan dan gatau mau kemana pilihan akhirnya selalu bima, yaa walaupun kita tahu di bima gitu gitu aja hehe, tapi asal bareng kamu jadinya istimewa hehe.",
     audio: {
-      src: null, // Contoh: "/assets/audio/bima.mp3"
+      src: "/assets/audio/bima.mp3",
       fallbackTheme: "park",
-      label: "Suasana Sore di Bima",
+      label: "Tulus – Teman Hidup",
       typeLabel: "Sound Kenangan",
     },
     photos: [
@@ -110,9 +110,9 @@ export const memories = [
     story:
       "Yeayyy udah di Gacoan tempat makan favorit tapi kalo rame bikin kita mager dan bete, Kalo kata aku mah gacoan buka depan kampus ga siih ayang nanti kita makan udang kejuu sama mie nya tiapp hariiii! hehehe",
     audio: {
-      src: null, // Contoh: "/assets/audio/gacoan.mp3"
+      src: "/assets/audio/gacoan.mp3",
       fallbackTheme: "cafe",
-      label: "Makan Seru di Gacoan",
+      label: "Nyam Nyam Nyam (Lagu Makan)",
       typeLabel: "Sound Kenangan",
     },
     photos: [
@@ -159,9 +159,9 @@ export const memories = [
     story:
       "Ihhh tauuu gak siiih aku kangen kita nonton bioskop lagii tauuu tapi film nya belum ada yang menarikk lagiii sekarang tuuh nyebelinn, ayo dong film adain yang menarik aku mau nonton lagi sama ayang akuu, iya ga sayang?.",
     audio: {
-      src: null, // Contoh: "/assets/audio/bioskop.mp3"
+      src: "/assets/audio/bioskop.mp3",
       fallbackTheme: "cinema",
-      label: "Soundtrack Malam di Bioskop",
+      label: "Payung Teduh – Akad",
       typeLabel: "Sound Kenangan",
     },
     photos: [
@@ -208,9 +208,9 @@ export const memories = [
     story:
       "Kayaknya kalo misalkan ada info foto booth baru di cirebon yang viral kita selalu pengen cobain, tapi pas udah di dalem aku selalu mati gaya wkwk, maaf yaa sayang gaya aku selalu gitu gitu aja wkwk.",
     audio: {
-      src: null, // Contoh: "/assets/audio/fotobooth.mp3"
+      src: "/assets/audio/fotobooth.mp3",
       fallbackTheme: "home",
-      label: "Momen Cekrek di Fotobooth",
+      label: "Tulus – Jatuh Suka",
       typeLabel: "Sound / Voice Note",
     },
     photos: [
@@ -302,9 +302,9 @@ export const memories = [
     story:
       "Kita kalo ada moment spesial selalu ke kuningan, karna kuningan selalu punya hal yang cirebon ga punya, walaupun cuman acara acara spesial tapi justru itu yang membuat kuningan spesial buat kita!",
     audio: {
-      src: null, // Contoh: "/assets/audio/kuningan.mp3"
+      src: "/assets/audio/kuningan.mp3",
       fallbackTheme: "beach",
-      label: "Angin Sejuk Perjalanan Kuningan",
+      label: "Andra & The Backbone – Sempurna",
       typeLabel: "Sound Kenangan",
     },
     photos: [
@@ -436,9 +436,9 @@ export const memories = [
     story:
       "WMK buat aku bukan cuman sekedar kegiatan, tapi sebuah kenangan dan moment indah yang gaakan pernah aku lupain, selain karna seru nya, di sini aku selalu di temenin sama ayang kita selalu bareng ayang selalu di samping aku semangatin aku secara langsung saat lagi pusing dan bingung harus ngapain, aku bersyukur ada kamuuu disini.",
     audio: {
-      src: null, // Contoh: "/assets/audio/wmk.mp3"
+      src: "/assets/audio/wmk.mp3",
       fallbackTheme: "cafe",
-      label: "Obrolan Hangat di WMK",
+      label: "Sesuatu di Jogja",
       typeLabel: "Sound / Voice Note",
     },
     photos: [
@@ -531,9 +531,9 @@ export const memories = [
     story:
       "UMC menjadi tempat paling aku syukurin bisa ada di sini, karna aku bisa menemukan wanita hebat nyaaa akuu di sini walaupun pertemuan pertama kita kurang enak tapi akhirnyaaa aku bisa jadi pacalll ayanggg yeayyy, UMC bukan sekedar tempat belajar tapi tempat penuh cerita, perjuangan, dan momen berharga bersama. Selamat ulang tahun, sayang! Love Youu",
     audio: {
-      src: null, // Contoh: "/assets/audio/umc.mp3"
+      src: "/assets/audio/umc.mp3",
       fallbackTheme: "birthday",
-      label: "Melodi Spesial Penutup di UMC",
+      label: "Acha & Irwansyah – My Heart",
       typeLabel: "Pesan Spesial",
     },
     photos: [

@@ -17,6 +17,7 @@ export default function GiftScratchModal({ isOpen, onClose }) {
   const [isRevealed, setIsRevealed] = useState(false);
 
   const canvasRef = useRef(null);
+  const cardRef = useRef(null);
   const isDrawingRef = useRef(false);
   const lastSoundRef = useRef(0);
   const cfg = siteConfig.finale.giftSurprise;
@@ -39,8 +40,9 @@ export default function GiftScratchModal({ isOpen, onClose }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    const W = 320;
-    const H = 175;
+    const rect = cardRef.current?.getBoundingClientRect();
+    const W = Math.max(280, Math.round(rect?.width || 360));
+    const H = Math.max(210, Math.round(rect?.height || 240));
     canvas.width = W;
     canvas.height = H;
 
@@ -54,8 +56,9 @@ export default function GiftScratchModal({ isOpen, onClose }) {
     ctx.fillRect(0, 0, W, H);
 
     // Motif bintik foil antik
+    const speckles = Math.round((W * H) / 350);
     ctx.fillStyle = 'rgba(255, 250, 232, 0.22)';
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < speckles; i++) {
       ctx.fillRect((i * 37) % W, (i * 53) % H, 2, 2);
     }
 
@@ -99,7 +102,7 @@ export default function GiftScratchModal({ isOpen, onClose }) {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.globalCompositeOperation = 'destination-out';
     ctx.beginPath();
-    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.arc(x, y, 24, 0, Math.PI * 2);
     ctx.fill();
 
     const now = performance.now();
@@ -155,18 +158,21 @@ export default function GiftScratchModal({ isOpen, onClose }) {
           exit={{ opacity: 0, scale: 0.9, y: 16 }}
           transition={{ type: 'spring', stiffness: 280, damping: 22 }}
           onClick={(e) => e.stopPropagation()}
-          className="aged-parchment vintage-stitched relative w-full max-w-md overflow-visible rounded-2xl border-2 border-[#b5946d] p-6 text-center shadow-2xl sm:p-7"
+          className="relative w-full max-w-md"
         >
-          {/* Pita washi & tombol tutup */}
-          <div className="washi-tape washi-gold pointer-events-none absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 -rotate-1" />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup kotak hadiah"
-            className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#bfa280] bg-[#faf2e2] text-[#3f2b20] transition hover:bg-[#eadbc4]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          {/* Pita washi dekoratif di atas kartu */}
+          <div className="washi-tape washi-gold pointer-events-none absolute -top-3 left-1/2 z-20 h-6 w-28 -translate-x-1/2 -rotate-1" />
+
+          <div className="aged-parchment vintage-stitched relative max-h-[88dvh] overflow-y-auto rounded-2xl border-2 border-[#b5946d] p-5 text-center shadow-2xl sm:p-7">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup kotak hadiah"
+              className="sticky top-0 z-20 float-right -mr-1 -mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-[#bfa280] bg-[#faf2e2] text-[#3f2b20] transition hover:bg-[#eadbc4]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <div className="clear-both" />
 
           <span
             className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#b97779] bg-[#f8e7e4] px-3.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#945052]"
@@ -243,28 +249,31 @@ export default function GiftScratchModal({ isOpen, onClose }) {
               </p>
 
               {/* KARTU GOSOK INTERAKTIF (SCRATCH CARD) */}
-              <div className="paper-cutout relative mx-auto h-[175px] w-full max-w-[320px] overflow-hidden rounded-xl border-2 border-[#b88c4f] bg-[#faf2e2]">
+              <div
+                ref={cardRef}
+                className="paper-cutout relative mx-auto min-h-[210px] w-full max-w-[380px] overflow-hidden rounded-xl border-2 border-[#b88c4f] bg-[#faf2e2]"
+              >
                 {/* Isi Clue Hadiah Fisik di Bawah Lapisan Emas */}
-                <div className="lined-paper flex h-full w-full flex-col items-center justify-center px-5 py-4 text-center">
+                <div className="lined-paper relative flex min-h-[210px] w-full flex-col items-center justify-center px-5 py-5 text-center sm:px-6 sm:py-6">
                   <AntiqueStamp
                     label="GIFT"
                     year="♥"
                     sub="CLUE"
-                    className="pointer-events-none absolute -right-2 -top-2 w-12 rotate-6 opacity-80"
+                    className="pointer-events-none absolute -right-2 -top-2 w-11 rotate-6 opacity-75"
                   />
                   <span
-                    className="text-[10px] font-bold tracking-[0.2em] text-[#b97779]"
+                    className="px-6 text-[10px] font-bold tracking-[0.2em] text-[#b97779]"
                     style={{ fontFamily: 'var(--font-typewriter)' }}
                   >
                     {cfg.clueTitle}
                   </span>
                   <p
-                    className="mt-2 text-lg leading-snug text-[#3f2b20] sm:text-xl"
+                    className="mt-2.5 text-lg leading-relaxed text-[#3f2b20] sm:text-xl"
                     style={{ fontFamily: 'var(--font-handwriting)' }}
                   >
                     {cfg.clueText}
                   </p>
-                  <span className="mt-2 text-[11px] italic text-[#7c5d46]">
+                  <span className="mt-3 text-[11px] italic text-[#7c5d46]">
                     {cfg.clueFooter}
                   </span>
                 </div>
@@ -303,6 +312,7 @@ export default function GiftScratchModal({ isOpen, onClose }) {
               </div>
             </motion.div>
           )}
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>

@@ -149,7 +149,7 @@ class VintageAudioManager {
 
     if (src) {
       this.bgmHowl = new Howl({
-        src: [src],
+        src: [encodeURI(src)],
         loop: true,
         volume: 0,
         html5: true,
@@ -216,7 +216,7 @@ class VintageAudioManager {
 
     if (src) {
       this.memoryHowl = new Howl({
-        src: [src],
+        src: [encodeURI(src)],
         volume: this.isMuted ? 0 : 0.85,
         html5: true,
         onend: () => {

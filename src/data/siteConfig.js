@@ -7,24 +7,24 @@
  */
 
 export const siteConfig = {
-  recipientName: "Sayang", // Ganti dengan nama panggilan pacarmu
-  senderName: "Aku yang selalu sayang kamu", // Ganti dengan namamu
-  birthdayDate: "Hari Spesialmu", // Contoh: "12 Mei 2026"
+  recipientName: "Tri Wulandari", // Ganti dengan nama panggilan pacarmu
+  senderName: "Fikri yang selalu sayang kamu", // Ganti dengan namamu
+  birthdayDate: "1 Januari 2026", // Contoh: "12 Mei 2026"
   birthdayAge: "22", // Opsional, tampil di prangko/stempel & kue
 
   // Musik latar utama (BGM).
   // Cara pakai lagu sendiri: taruh file MP3 ke folder public/assets/audio/bgm.mp3
   // lalu ubah src di bawah menjadi "/assets/audio/bgm.mp3".
   bgm: {
-    src: null,
-    title: "Kotak Musik Kenangan",
+    src: "/assets/audio/bgm.mp3",
+    title: "Melodi Piano Kenangan",
     volume: 0.42,
   },
 
   // Bagian 1: Amplop Pembuka
   envelope: {
     toLabel: "Untukmu, yang paling kusayang",
-    postmark: "SPECIAL DELIVERY • VINTAGE ARCHIVE",
+    postmark: "SPECIAL DELIVERY • Tri Wulandari",
     subtitle: "Sebuah buku kliping antik berisi kenangan, suara, dan doa untuk hari ulang tahunmu.",
     buttonText: "Buka Segel Amplop",
   },
@@ -42,25 +42,25 @@ export const siteConfig = {
         id: "p1",
         src: "/assets/photos/Flip Card/4.jpeg",
         date: "Momen Pertama",
-        caption: "Awal cerita yang tak pernah kuduga seindah ini",
-        backNote: "Di hari ini aku langsung tahu, kamu orang yang spesial. Terima kasih sudah mau melangkah bareng aku.",
+        caption: "Ini Foto waktu kita fotobox pertama kali",
+        backNote: "Grogi masih ada, tapi kamu selalu bisa menenangkan dan meyakinkan aku bahwa semua nya akan baik baik saja, terimakasih sayang.",
         tilt: -4,
         tape: "rose",
       },
       {
         id: "p2",
         src: "/assets/photos/Flip Card/5.jpeg",
-        date: "Tawa Favoritku",
-        caption: "Senyummu selalu jadi obat paling ampuh",
-        backNote: "Setiap kali lihat foto ini, rasanya semua capek langsung hilang. Jangan pernah berhenti tersenyum ya.",
+        date: "Tawa Kamu Yang Lucu",
+        caption: "Foto lucu yang terlahir secara tidak sengaja",
+        backNote: "Setiap kali lihat foto ini, rasanya semua capek langsung hilang. Jangan pernah berhenti senyum ya sayang.",
         tilt: 3.5,
         tape: "sage",
       },
       {
         id: "p3",
         src: "/assets/photos/Flip Card/6.jpeg",
-        date: "Langkah Bersama",
-        caption: "Dari hal sederhana sampai petualangan jauh",
+        date: "Kuningan jadi destinasi berkesan",
+        caption: "Ini kita dari kuningan ujan, kita neduh dan ayang bobo sampe deket cikere",
         backNote: "Mau ke mana pun tujuannya, selama bareng kamu semuanya selalu terasa seperti pulang.",
         tilt: -2.5,
         tape: "gold",
@@ -69,17 +69,17 @@ export const siteConfig = {
     timelineNotes: [
       {
         year: "Bab 01",
-        title: "Pertemuan yang Manis",
+        title: "Pertemuan yang tidak di sengaja",
         text: "Dari sapaan canggung sampai obrolan yang tak pernah kehabisan topik.",
       },
       {
         year: "Bab 02",
-        title: "Ribuan Hal Kecil",
-        text: "Kopi sore, hujan mendadak, lagu di perjalanan, dan tawa yang tak terhitung.",
+        title: "Menghasilkan ribuan Hal Kecil",
+        text: "Jalan-Jalan, hujan mendadak, pemandangan indah, dan tawa yang tak terhitung.",
       },
       {
         year: "Bab 03",
-        title: "Hari Ini & Seterusnya",
+        title: "Setiap hal kecil di bungkus jadi 1 hal yang besar 'kamu' ",
         text: "Semoga tahun barumu dipenuhi hal baik, kesehatan, dan mimpi-mimpi yang terwujud.",
       },
     ],
@@ -92,17 +92,17 @@ export const siteConfig = {
     coverTitle: "Sebuah Catatan Terikat Tali",
     coverHint: "Klik simpul tali cokelat untuk melepas ikatan & membuka kartu",
     insideDate: "Arsip Hati • No. 01",
-    insideTitle: "Alasan Kenapa Kamu Begitu Berarti",
+    insideTitle: "Kamu Tau ga Alasan Kamu Sangat Berarti Buat aku",
     insidePhoto: "/assets/photos/Catatan terikat tali/WhatsApp Image 2026-12-29 at 16.44.37.jpeg",
-    insidePhotoCaption: "Potret kesayanganku",
+    insidePhotoCaption: "I LOVE YOU",
     insideMessage:
-      "Di antara ribuan hari yang pernah kulewati, hari-hari bersamamu adalah halaman yang paling ingin kuulang. Terima kasih sudah menjadi rumah paling tenang, teman tertawa paling seru, dan alasan senyumku setiap pagi.",
-    insideQuote: "“Setiap hal kecil bersamamu pantas disimpan selamanya.”",
+      "Di antara ribuan hari yang pernah kulewati, Halaman demi halaman sudah kita lewati bersama, dan aku ingin terus membuat halaman halaman baru yang indah sama kamu. Terima kasih sudah menjadi rumah paling nyaman, teman tertawa paling seru, dan alasan buat aku bisa terus tersenyum.",
+    insideQuote: "“Setiap hal kecil sama kamu mau selalu aku kenang selamanya.”",
   },
 
   // FITUR KHUSUS B: Tumpukan Foto dengan Penarik (Waterfall Pull-Tab)
   waterfallPhotos: {
-    sectionLabel: "ALBUM TARIK • WATERFALL SCRAPBOOK",
+    sectionLabel: "ALBUM TARIK • KENANGAN SEJAK AWAL",
     title: "Tarik Pita di Bawah untuk Membuka Tumpukan Foto",
     subtitle:
       "Pegang dan tarik penarik cokelatnya pelan-pelan ke bawah — makin jauh kamu tarik, makin banyak foto kenangan yang terbuka bergantian!",
@@ -111,36 +111,36 @@ export const siteConfig = {
       {
         id: "wf-1",
         src: "/assets/photos/Tarik Foto/1.jpeg",
-        date: "01 • KAFE",
-        title: "Kopi Hangat Sore Itu",
-        note: "Awal dari obrolan panjang yang bikin kita lupa waktu.",
+        date: "01 • MOTIF-UMC",
+        title: "Pembajakan HP malam itu",
+        note: "Awal dari pertemuan panjang yang bikin aku tersipu.",
       },
       {
         id: "wf-2",
         src: "/assets/photos/Tarik Foto/2.jpeg",
-        date: "02 • SENJA",
-        title: "Jalan Santai di Taman",
-        note: "Langkah pelan di bawah langit jingga bersama tawa kecilmu.",
+        date: "02 • BERKAH JAYA BAKE HOUSE",
+        title: "Obrolan Grogi yang membuat kita terikat",
+        note: "Kata singkat yang sampai saat ini masih tidak ku sangka",
       },
       {
         id: "wf-3",
         src: "/assets/photos/Tarik Foto/3.jpeg",
-        date: "03 • BIOSKOP",
-        title: "Dua Tiket Malam Minggu",
-        note: "Rebutan popcorn dan bahas film sampai jalan pulang.",
+        date: "03 • FOOD COURT CSB",
+        title: "First Time Bithday Ayang",
+        note: "Momen berharga yang pertama kali aku rasakan.",
       },
       {
         id: "wf-4",
         src: "/assets/photos/Tarik Foto/4.jpeg",
-        date: "04 • PANTAI",
-        title: "Angin Laut & Ombak",
-        note: "Menyimpan suara ombak dan senyummu di hari yang cerah.",
+        date: "04 • Indomaret Cikere",
+        title: "MINBAK jadi awal cerita kita berlabuh",
+        note: "Aku masih merasakan gimana khawatir nya aku jika kamu tidak masuk divisi aku.",
       },
       {
         id: "wf-5",
         src: "/assets/photos/Tarik Foto/5.jpeg",
-        date: "05 • NYAMAN",
-        title: "Sudut Hangat Kita",
+        date: "05 • You And Me",
+        title: "Jalan jalan tanpa arah favorit kita berdua",
         note: "Tidak perlu ke mana-mana, cukup ada kamu semuanya sudah lengkap.",
       },
       {
@@ -148,15 +148,15 @@ export const siteConfig = {
         src: "/assets/photos/Tarik Foto/6.jpeg",
         date: "06 • HARI INI",
         title: "Selamat Ulang Tahun, Sayang!",
-        note: "Foto rahasia di dasar tumpukan: semoga kita selalu bersama ya ♥",
+        note: "Doa terbaik selalu aku panjatkan untuk mu, semoga kita selalu bersama ya ♥",
       },
     ],
   },
 
   // Bagian 3: Pengaturan Mini-Game, Misi & Cutscene Malam Berbintang
   game: {
-    chapterLabel: "BAB II — PETA KENANGAN INTERAKTIF",
-    title: "Jalan-Jalan di Peta Kenangan Kita",
+    chapterLabel: "BAB II — PETA KENANGAN KITA",
+    title: "Jalan-Jalan di Peta Kenangan",
     subtitle:
       "Gerakkan karakter kecil kita mengelilingi peta. Dekati setiap tempat untuk membuka foto & mendengarkan suara kenangan di sana!",
     characterName: "Kita",
@@ -198,7 +198,7 @@ export const siteConfig = {
   finale: {
     chapterLabel: "BAB III — SURAT & HARAPAN",
     title: "Satu Kejutan Terakhir Untukmu",
-    letterGreeting: "Untukmu yang berulang tahun hari ini,",
+    letterGreeting: "Untukmu 'TRI WULANDARI' yang berulang tahun hari ini,",
     letterParagraphs: [
       "Selamat bertambah usia, sayang. Terima kasih sudah bertahan, bertumbuh, dan tetap menjadi pribadi yang hangat serta luar biasa sampai hari ini.",
       "Lewat buku kecil dan peta kenangan ini, aku cuma ingin kamu ingat betapa berharganya setiap detik yang pernah kita lewati bersama—dari hal paling receh sampai momen yang bikin kita terharu.",
@@ -217,10 +217,10 @@ export const siteConfig = {
       alertSubtitle:
         "Eits, belum selesai! Selain buku kenangan ini, aku juga menyiapkan hadiah fisik khusus buat kamu. Buka kotaknya dan gosok kartu emas di dalamnya!",
       openBoxButton: "Buka Kotak Hadiah",
-      scratchInstruction: "Gosok lapisan emas dengan jarimu / mouse",
-      clueTitle: "CLUE HADIAH FISIK DARIKU",
+      scratchInstruction: "Gosok lapisan emas dengan jari / mouse",
+      clueTitle: "CLUE HADIAH DARI AKU",
       clueText:
-        "Coba cek di tempat favoritmu menyimpan barang (atau di balik bantal / dalam tasmu sekarang) — ada bingkisan kecil berpita cokelat menunggumu! ♥",
+        "Maaf yaa sayang aku belum bisa kasih hadiah yang besar buat kamu, aku harap kamu suka hadiah ini yaa, oh iya ada clue nya : 1.Penting dan terus berjalan 2.kamu benci jika ini tidak ada, udah yaa ini sebgaian clue yaa jangan banyak banyak nanti ketebak wkwk, Love you and Happy Birthday! ♥",
       clueFooter: "Selamat mencari kadonya, sayang!",
     },
     // Secret Ending saat menyalakan & meniup lilin sampai 3 kali!
@@ -229,13 +229,13 @@ export const siteConfig = {
       delayMs: 1200,
       secondBlowBadge: "✦ MAKE A WISH ×2 ✦",
       secondBlowMessage:
-        "Eh, ditiup lagi? Nambah satu harapan lagi ya! (Psst... coba nyalain lalu tiup sekali lagi deh, siapa tahu ada sesuatu yang muncul!)",
+        "Eh, ditiup lagi? Nambah satu harapan lagi ya! (Hehe ketauan... coba nyalain lalu tiup sekali lagi deh, siapa tahu ada sesuatu lagi!)",
       thirdBlowBadge: "★ SECRET ENDING TERBUKA • 3× WISH ★",
       badge: "SECRET ENDING • 3× MAKE A WISH",
-      title: "Ketahuan! 3 Kali Tiup Lilin",
-      subtitle: "Kamu berhasil menemukan kejutan rahasia yang tersembunyi di kue ulang tahun ini!",
+      title: "Ketahuan! 3 Kali Tiup Lilin nih yeee",
+      subtitle: "Kamu berhasil nemuin kejutan rahasia yang tersembunyi di kue ulang tahun ini!",
       message:
-        "Waduh, sampai 3 kali nyalain terus tiup lilin? Rakus amat ulang tahunnya — tapi nggak apa-apa banget! Semoga bukan cuma 3, tapi semua doa kecil sampai harapan terbesarmu tahun ini dikabulkan satu per satu. Terima kasih sudah penasaran sampai nemuin rahasia kecil ini ya, sayang!",
+        "Waduh, sampai 3 kali nyalain terus tiup lilin? seneng amat tiup lilin nya wkwk — tapi nggak apa-apa banget! Semoga bukan cuma 3, tapi semua doa kecil sampai harapan terbesarmu tahun ini dikabulkan satu per satu. Terima kasih sudah penasaran sampai nemuin rahasia kecil ini ya, sayang!",
       photoCaption: "Bonus foto rahasia spesial buat kamu yang kepo ♥",
       photos: [
         {
